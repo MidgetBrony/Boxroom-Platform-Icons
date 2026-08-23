@@ -11,7 +11,7 @@
   "dependencies": [],
   "release": {
     "provider": "github",
-    "asset": "BoxroomPlus.dll",
-    "destination": "Mods/BoxroomPlus.dll"
+    "asset": "BoxroomPlus.*.zip",
+    "destination": "Mods"
   }
 }
