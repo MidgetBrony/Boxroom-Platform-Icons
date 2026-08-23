@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "boxroom-plus",
+  "name": "Boxroom Plus",
+  "author": "MidgetBrony",
+  "description": "Custom applications, emulators, non-Steam games, and custom case appearance for BOXROOM.",
+  "repository": "https://github.com/MidgetBrony/Boxroom-Plus",
+  "requirements": {
+    "melonLoader": "0.7.0"
+  },
+  "dependencies": [],
+  "release": {
+    "provider": "github",
+    "asset": "BoxroomPlus.dll",
+    "destination": "Mods/BoxroomPlus.dll"
+  }
+}
