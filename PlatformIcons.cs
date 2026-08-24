@@ -11,13 +11,11 @@ using System.Reflection;
 using UnityEngine;
 
 
-namespace Boxroom_Plus
+namespace BoxroomPlatformIcons
 {
     internal class HelperMeta
     {
-        public string Type = "game";
         public string Platform = "steam";
-        public string CaseColor = "";
     }
     internal static class PlatformIconManager
     {
@@ -36,7 +34,7 @@ namespace Boxroom_Plus
 
                 if (asm == null)
                 {
-                    MelonLogger.Warning("[Boxroom Plus] ImageConversionModule not loaded.");
+                    MelonLogger.Warning("[BOXROOM Platform Icons] ImageConversionModule not loaded.");
                     return;
                 }
 
@@ -44,7 +42,7 @@ namespace Boxroom_Plus
 
                 if (imageConversion == null)
                 {
-                    MelonLogger.Warning("[Boxroom Plus] UnityEngine.ImageConversion not found.");
+                    MelonLogger.Warning("[BOXROOM Platform Icons] UnityEngine.ImageConversion not found.");
                     return;
                 }
 
@@ -70,9 +68,9 @@ namespace Boxroom_Plus
                 }
 
                 if (LoadImageMethod != null)
-                    MelonLogger.Msg("[Boxroom Plus] ImageConversion.LoadImage hooked via reflection.");
+                    MelonLogger.Msg("[BOXROOM Platform Icons] ImageConversion.LoadImage hooked via reflection.");
                 else
-                    MelonLogger.Warning("[Boxroom Plus] Failed to locate ImageConversion.LoadImage.");
+                    MelonLogger.Warning("[BOXROOM Platform Icons] Failed to locate ImageConversion.LoadImage.");
             }
             catch (Exception ex)
             {
@@ -110,7 +108,7 @@ namespace Boxroom_Plus
             Assembly asm = Assembly.GetExecutingAssembly();
 
             string resource =
-                "BoxroomPlus.Resources.PlatformIcons." +
+                "BoxroomPlatformIcons.Resources.PlatformIcons." +
                 platform +
                 ".png";
 
@@ -181,22 +179,7 @@ namespace Boxroom_Plus
         private const string CacheRootV2 = "steam_cache_v2";
         private const string HelperFile = "meta.helper.json";
 
-        private static readonly Dictionary<Material, Color> OriginalColors = new Dictionary<Material, Color>();
         private static readonly Dictionary<int, HelperMeta> Helpers = new Dictionary<int, HelperMeta>();
-
-        private static readonly Dictionary<string, string> PlatformColors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                { "steam", "#2A475E" },
-                { "gog", "#7B2CBF" },
-                { "epic", "#313131" },
-                { "ea", "#FF5A00" },
-                { "ubisoft", "#00AEEF" },
-                { "itch", "#FA5C5C" },
-                { "emulator", "#D4AF37" },
-                { "riot", "#D13639" },
-                { "rom", "#D4AF37" },
-                { "custom", "#D4AF37" },
-                { "retroarch", "#4B6584" }            };
 
         public static HelperMeta Get(int appId)
         {
@@ -213,10 +196,7 @@ namespace Boxroom_Plus
 
         public static void ApplyAppearance(Renderer renderer, int appId)
         {
-            ApplyCaseColor(renderer, appId);
-
-            // Future:
-             ApplyPlatformIcon(renderer, appId);
+            ApplyPlatformIcon(renderer, appId);
         }
 
         private static void ApplyPlatformIcon(Renderer renderer, int appId)
@@ -232,43 +212,6 @@ namespace Boxroom_Plus
             MaterialHelpers.SetTexture(renderer, 3, icon);
         }
 
-        public static void ApplyCaseColor(Renderer renderer, int appId)
-        {
-            try
-            {
-                if (renderer == null)
-                    return;
-
-                ApplyColorToRenderer(renderer);
-
-                var helper = Get(appId);
-
-                if (helper == null)
-                    return;
-
-                string colorHex = helper.CaseColor;
-
-                if (string.IsNullOrWhiteSpace(colorHex) &&
-                    !string.IsNullOrWhiteSpace(helper.Platform) &&
-                    !helper.Platform.Equals("steam", StringComparison.OrdinalIgnoreCase))
-                {
-                    PlatformColors.TryGetValue(helper.Platform, out colorHex);
-                }
-
-                if (string.IsNullOrWhiteSpace(colorHex))
-                    return;
-
-                if (!ColorUtility.TryParseHtmlString(colorHex, out Color color))
-                    return;
-
-                ApplyColorToRenderer(renderer, color);
-            }
-            catch (Exception ex)
-            {
-                MelonLogger.Warning("[Boxroom Plus] ApplyAppearance failed: " + ex);
-            }
-        }
-
         private static HelperMeta Load(int appId)
         {
             string helperPath = Path.Combine(
@@ -282,43 +225,10 @@ namespace Boxroom_Plus
             return JsonConvert.DeserializeObject<HelperMeta>(File.ReadAllText(helperPath));
         }
 
-        private static void ApplyColorToRenderer(Renderer renderer, Color? overrideColor = null)
-        {
-            Material mat = renderer.material;
-            if (mat == null)
-                return;
-
-            if (!OriginalColors.ContainsKey(mat))
-            {
-                if (mat.HasProperty("_Color"))
-                    OriginalColors[mat] = mat.color;
-                else if (mat.HasProperty("_BaseColor"))
-                    OriginalColors[mat] = mat.GetColor("_BaseColor");
-                else
-                    OriginalColors[mat] = Color.white;
-            }
-
-            Color original = OriginalColors[mat];
-
-            if (mat.HasProperty("_Color"))
-                mat.color = original;
-
-            if (mat.HasProperty("_BaseColor"))
-                mat.SetColor("_BaseColor", original);
-
-            if (!overrideColor.HasValue)
-                return;
-
-            if (mat.HasProperty("_Color"))
-                mat.color = overrideColor.Value;
-
-            if (mat.HasProperty("_BaseColor"))
-                mat.SetColor("_BaseColor", overrideColor.Value);
-        }
     }
 }
 
-namespace Boxroom_Plus.Patches
+namespace BoxroomPlatformIcons.Patches
 {
     [HarmonyPatch(typeof(Box), "HandleMetadataReady")]
     internal static class BoxInspectAppearancePatch

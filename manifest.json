@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "id": "boxroom-plus",
-  "name": "Boxroom Plus",
+  "id": "boxroom-platform-icons",
+  "name": "BOXROOM Platform Icons",
   "author": "MidgetBrony",
-  "description": "Custom applications, emulators, non-Steam games, and custom case appearance for BOXROOM.",
-  "repository": "https://github.com/MidgetBrony/Boxroom-Plus",
+  "description": "Replaces genre icons on BOXROOM game cases with platform-specific icons.",
+  "repository": "https://github.com/MidgetBrony/Boxroom-Platform-Icons",
   "requirements": {
     "melonLoader": "0.7.0"
   },
   "dependencies": [],
   "release": {
     "provider": "github",
-    "asset": "BoxroomPlus.*.zip",
+    "asset": "BoxroomPlatformIcons.*.zip",
     "destination": "Mods"
   }
 }

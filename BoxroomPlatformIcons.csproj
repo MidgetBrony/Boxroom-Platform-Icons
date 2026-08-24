@@ -7,8 +7,8 @@
     <ProjectGuid>{ADC67F12-371C-4A79-9C45-56D897A10734}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>BoxroomPlus</RootNamespace>
-    <AssemblyName>BoxroomPlus</AssemblyName>
+    <RootNamespace>BoxroomPlatformIcons</RootNamespace>
+    <AssemblyName>BoxroomPlatformIcons</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
@@ -61,8 +61,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BoxPlus.cs" />
-    <Compile Include="Class1.cs" />
+    <Compile Include="PlatformIcons.cs" />
+    <Compile Include="ModMain.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reflector.cs" />
   </ItemGroup>
