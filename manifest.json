@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "id": "boxroom-platform-icons",
   "name": "BOXROOM Platform Icons",
+  "version": "2.3.2",
   "author": "MidgetBrony",
-  "description": "Replaces genre icons on BOXROOM game cases with platform-specific icons.",
+  "description": "Adds platform and player-supplied icons to BOXROOM's manual game-case icon picker.",
   "repository": "https://github.com/MidgetBrony/Boxroom-Platform-Icons",
   "requirements": {
     "melonLoader": "0.7.0"
