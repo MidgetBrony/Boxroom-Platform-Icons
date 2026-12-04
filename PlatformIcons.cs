@@ -123,7 +123,6 @@ namespace BoxroomPlatformIcons
                     !preset.presetId.StartsWith(PresetPrefix, StringComparison.OrdinalIgnoreCase)));
             }
 
-            int added = 0;
             foreach (string platform in Platforms)
             {
                 Texture2D icon = GetPlatformIcon(platform);
@@ -139,23 +138,19 @@ namespace BoxroomPlatformIcons
                     locKey = string.Empty,
                     iconTexture = icon
                 });
-                added++;
             }
 
-            int userAdded = RegisterUserIcons(presets);
+            RegisterUserIcons(presets);
 
             map.iconPresets = presets.ToArray();
-            if (announce)
-                MelonLogger.Msg($"[BOXROOM Platform Icons] Added {added} built-in and {userAdded} custom icons to BOXROOM's case icon picker.");
         }
 
-        private static int RegisterUserIcons(List<BoxIconPreset> presets)
+        private static void RegisterUserIcons(List<BoxIconPreset> presets)
         {
             EnsureCustomIconFolder();
             if (!Directory.Exists(CustomIconDirectory))
-                return 0;
+                return;
 
-            int added = 0;
             var registeredIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             IEnumerable<string> files;
@@ -169,7 +164,7 @@ namespace BoxroomPlatformIcons
             catch (Exception exception)
             {
                 MelonLogger.Warning("[BOXROOM Platform Icons] Could not scan the custom icon folder: " + exception.Message);
-                return 0;
+                return;
             }
 
             foreach (string path in files)
@@ -201,10 +196,8 @@ namespace BoxroomPlatformIcons
                     locKey = string.Empty,
                     iconTexture = texture
                 });
-                added++;
             }
 
-            return added;
         }
 
         private static bool IsSupportedImage(string path)

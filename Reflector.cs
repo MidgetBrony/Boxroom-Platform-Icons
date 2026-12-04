@@ -42,7 +42,6 @@ internal static class UnityImageLoader
                     BindingFlags.Public | BindingFlags.Static);
             }
 
-            MelonLogger.Msg("ImageConversion reflection initialized.");
         }
         catch (Exception ex)
         {
